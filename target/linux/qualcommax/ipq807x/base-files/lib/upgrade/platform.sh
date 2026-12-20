@@ -281,6 +281,10 @@ platform_do_upgrade() {
 	tplink,eap660hd-v1)
 		tplink_do_upgrade "$1"
 		;;
+	ubiquiti,afi-aln-r)
+		CI_UBIPART="ubi"
+		nand_do_upgrade "$1"
+		;;
 	yuncore,ax880)
 		active="$(fw_printenv -n active)"
 		if [ "$active" -eq "1" ]; then
